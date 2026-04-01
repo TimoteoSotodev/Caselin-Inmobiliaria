@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caselin – Tu tranquilidad inmobiliaria en el corazón de la CDMX</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0d0a;
+    --cream: #f5f0e8;
+    --gold: #c8a96e;
+    --gold-light: #e8d5a8;
+    --forest: #2a3d2e;
+    --rust: #b85c38;
+    --warm-gray: #9e9589;
+    --card-bg: #faf7f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem; background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px); border-bottom: 1px solid rgba(200,169,110,0.2); transition: padding .3s;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--ink); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .7; transition: opacity .2s, color .2s; }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta { background: var(--ink); color: var(--cream) !important; opacity: 1 !important; padding: .55rem 1.4rem; border-radius: 2px; }
+  .nav-cta:hover { background: var(--gold); color: var(--ink) !important; }
+
+  #inicio { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-top: 80px; }
+  .hero-left { padding: 6rem 4rem 6rem 4rem; position: relative; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.8rem; font-weight: 500; }
+  .hero-eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gold); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 1.05rem; color: var(--warm-gray); line-height: 1.7; max-width: 38ch; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--ink); color: var(--cream); padding: .9rem 2rem; font-size: .9rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; border: none; cursor: pointer; border-radius: 2px; text-decoration: none; display: inline-block; transition: background .25s, transform .2s; }
+  .btn-primary:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--ink); padding: .9rem 2rem; font-size: .9rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; border: 1.5px solid var(--ink); cursor: pointer; border-radius: 2px; text-decoration: none; display: inline-block; transition: .25s; }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,.1); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: .78rem; color: var(--warm-gray); text-transform: uppercase; letter-spacing: .08em; }
+  .hero-right { height: 100vh; position: relative; overflow: hidden; }
+  .hero-img-grid { width: 100%; height: 100%; display: grid; grid-template-rows: 60% 40%; grid-template-columns: 60% 40%; gap: 4px; }
+  .hi-main { grid-row: 1 / 3; grid-column: 1 / 2; background: linear-gradient(135deg, #2a3d2e 0%, #1a2a1e 100%); position: relative; overflow: hidden; }
+  .hi-top { background: linear-gradient(135deg, #c8a96e 0%, #8a6a3a 100%); position: relative; overflow: hidden; }
+  .hi-bottom { background: linear-gradient(135deg, #0f0d0a 0%, #2a2520 100%); position: relative; overflow: hidden; }
+  .hi-main::after { content: 'CASELIN'; position: absolute; bottom: 2rem; left: 2rem; font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: rgba(255,255,255,.08); letter-spacing: -.02em; }
+  .prop-card-float { position: absolute; bottom: 2rem; left: 2rem; right: 2rem; background: rgba(245,240,232,0.95); backdrop-filter: blur(10px); padding: 1.2rem 1.5rem; border-radius: 4px; }
+  .pcf-tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
+  .pcf-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin: .3rem 0; }
+  .pcf-price { font-size: .9rem; font-weight: 500; color: var(--forest); }
+  .hi-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 3rem; opacity: .3; }
+  .hi-top .hi-label { position: absolute; bottom: 1rem; left: 1rem; font-size: .75rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .1em; }
+
+  .proof-bar { background: var(--ink); padding: 1.2rem 4rem; display: flex; align-items: center; gap: 3rem; justify-content: center; flex-wrap: wrap; }
+  .proof-item { display: flex; align-items: center; gap: .7rem; color: var(--cream); font-size: .85rem; }
+  .proof-stars { color: var(--gold); font-size: 1rem; letter-spacing: .1em; }
+  .proof-sep { width: 1px; height: 1.5rem; background: rgba(255,255,255,.15); }
+
+  .search-section { background: var(--card-bg); padding: 3rem 4rem; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .search-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--warm-gray); margin-bottom: 1rem; }
+  .search-bar { display: flex; border: 1.5px solid rgba(0,0,0,.12); border-radius: 4px; overflow: hidden; background: white; box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  .search-bar select, .search-bar input { border: none; outline: none; padding: 1rem 1.3rem; font-family: 'DM Sans', sans-serif; font-size: .9rem; background: transparent; flex: 1; }
+  .search-bar select { border-right: 1px solid rgba(0,0,0,.08); flex: 0 0 auto; min-width: 160px; cursor: pointer; }
+  .search-btn { background: var(--gold); color: var(--ink); border: none; padding: 1rem 2rem; font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+  .search-btn:hover { background: var(--ink); color: var(--cream); }
+
+  section { padding: 5rem 4rem; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; font-weight: 500; }
+  .section-eyebrow::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--gold); }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; }
+  h2 em { font-style: italic; color: var(--gold); }
+  .section-sub { font-size: 1rem; color: var(--warm-gray); max-width: 50ch; line-height: 1.7; margin-top: .8rem; }
+
+  #propiedades { background: var(--cream); }
+  .props-tabs { display: flex; gap: .5rem; margin-bottom: 2.5rem; }
+  .tab { padding: .55rem 1.4rem; font-size: .82rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; border: 1.5px solid rgba(0,0,0,.15); background: transparent; cursor: pointer; border-radius: 2px; transition: .2s; }
+  .tab.active, .tab:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .props-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .prop-card { background: var(--card-bg); border-radius: 4px; overflow: hidden; border: 1px solid rgba(0,0,0,.06); transition: transform .25s, box-shadow .25s; cursor: pointer; }
+  .prop-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,.1); }
+  .prop-img { height: 220px; position: relative; overflow: hidden; background: linear-gradient(135deg, #2a3d2e, #1a2a1e); display: flex; align-items: center; justify-content: center; }
+  .prop-img.gold { background: linear-gradient(135deg, #8a6a3a, #c8a96e); }
+  .prop-img.dark { background: linear-gradient(135deg, #1a1510, #2a2520); }
+  .prop-img.green { background: linear-gradient(135deg, #1a2e1e, #2a4a2e); }
+  .prop-img.warm { background: linear-gradient(135deg, #3a2520, #6a3a28); }
+  .prop-img.slate { background: linear-gradient(135deg, #1a2030, #2a3050); }
+  .prop-big-num { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: rgba(255,255,255,.08); letter-spacing: -0.05em; position: absolute; }
+  .prop-badge { position: absolute; top: 1rem; left: 1rem; background: var(--gold); color: var(--ink); font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .8rem; border-radius: 2px; }
+  .prop-badge.rent { background: var(--forest); color: var(--cream); }
+  .prop-info { padding: 1.3rem 1.5rem; }
+  .prop-zone { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--warm-gray); }
+  .prop-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin: .3rem 0 .5rem; }
+  .prop-features { display: flex; gap: 1rem; font-size: .78rem; color: var(--warm-gray); margin-bottom: 1rem; }
+  .prop-price { font-size: 1rem; font-weight: 500; color: var(--forest); }
+  .prop-price span { font-size: .8rem; color: var(--warm-gray); }
+
+  #servicios { background: var(--ink); color: var(--cream); }
+  #servicios h2 { color: var(--cream); }
+  #servicios .section-sub { color: rgba(245,240,232,.55); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; }
+  .service-card { background: rgba(255,255,255,.03); padding: 2.5rem; border: 1px solid rgba(255,255,255,.06); transition: background .25s; position: relative; overflow: hidden; }
+  .service-card:hover { background: rgba(200,169,110,.08); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 1.5rem; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: .8rem; color: var(--gold); }
+  .service-desc { font-size: .9rem; line-height: 1.7; color: rgba(245,240,232,.6); }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0; background: var(--gold); transition: height .3s; }
+  .service-card:hover::before { height: 100%; }
+
+  #vende { background: var(--forest); color: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  #vende h2 { color: var(--cream); }
+  #vende .section-sub { color: rgba(245,240,232,.65); }
+  .vende-steps { margin-top: 2.5rem; }
+  .vende-step { display: flex; gap: 1.5rem; margin-bottom: 2rem; align-items: flex-start; }
+  .vende-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--gold); line-height: 1; min-width: 2.5rem; }
+  .vende-step-title { font-weight: 500; margin-bottom: .3rem; font-size: 1rem; }
+  .vende-step-desc { font-size: .88rem; color: rgba(245,240,232,.6); line-height: 1.6; }
+  .vende-form-card { background: var(--cream); color: var(--ink); padding: 3rem; border-radius: 4px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: .5rem; }
+  .form-sub { font-size: .88rem; color: var(--warm-gray); margin-bottom: 2rem; line-height: 1.6; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--warm-gray); margin-bottom: .4rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: .85rem 1rem; border: 1.5px solid rgba(0,0,0,.1); border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: .9rem; background: var(--cream); color: var(--ink); outline: none; transition: border-color .2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  #zonas { background: var(--card-bg); }
+  .zones-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .zone-card { padding: 2rem; border: 1px solid rgba(0,0,0,.07); border-radius: 4px; transition: transform .25s, box-shadow .25s; background: white; position: relative; overflow: hidden; }
+  .zone-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,.08); }
+  .zone-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform .3s; }
+  .zone-card:hover::after { transform: scaleX(1); }
+  .zone-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+  .zone-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
+  .zone-desc { font-size: .83rem; color: var(--warm-gray); line-height: 1.6; }
+  .zone-tag { margin-top: .8rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); font-weight: 500; }
+
+  #equipo { background: var(--cream); }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .team-card { text-align: center; padding: 2.5rem 2rem; border: 1px solid rgba(0,0,0,.07); border-radius: 4px; background: var(--card-bg); transition: .25s; }
+  .team-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,.08); transform: translateY(-4px); }
+  .team-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1.2rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: white; }
+  .av-1 { background: linear-gradient(135deg, var(--forest), #1a2a1e); }
+  .av-2 { background: linear-gradient(135deg, #8a6a3a, var(--gold)); }
+  .av-3 { background: linear-gradient(135deg, var(--rust), #8a3a20); }
+  .team-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: .3rem; }
+  .team-role { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); margin-bottom: .8rem; }
+  .team-desc { font-size: .85rem; color: var(--warm-gray); line-height: 1.6; }
+
+  #calculadora { background: var(--card-bg); }
+  .calc-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .calc-card { background: var(--ink); color: var(--cream); padding: 3rem; border-radius: 4px; }
+  .calc-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 2rem; color: var(--gold); }
+  .calc-group { margin-bottom: 1.5rem; }
+  .calc-group label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(245,240,232,.5); margin-bottom: .5rem; }
+  .calc-group input[type=range] { width: 100%; accent-color: var(--gold); }
+  .calc-group .calc-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); margin-top: .3rem; }
+  .calc-result { margin-top: 2rem; padding: 1.5rem; border: 1px solid rgba(200,169,110,.2); border-radius: 2px; text-align: center; }
+  .calc-result-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(245,240,232,.5); }
+  .calc-result-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--gold); margin: .3rem 0; }
+  .calc-result-note { font-size: .75rem; color: rgba(245,240,232,.4); }
+
+  #blog { background: var(--cream); }
+  .blog-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem; }
+  .blog-card { background: var(--card-bg); border: 1px solid rgba(0,0,0,.06); border-radius: 4px; overflow: hidden; cursor: pointer; transition: .25s; }
+  .blog-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,.08); transform: translateY(-3px); }
+  .blog-img { height: 200px; background: linear-gradient(135deg, var(--forest), #2a4a2e); display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
+  .blog-card:first-child .blog-img { height: 260px; background: linear-gradient(135deg, #2a3d2e, #1a2a1e); }
+  .blog-date { position: absolute; bottom: 1rem; right: 1rem; font-size: .72rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; }
+  .blog-body { padding: 1.5rem; }
+  .blog-cat { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); margin-bottom: .5rem; }
+  .blog-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.3; margin-bottom: .5rem; }
+  .blog-card:first-child .blog-title { font-size: 1.3rem; }
+  .blog-excerpt { font-size: .82rem; color: var(--warm-gray); line-height: 1.6; }
+
+  #contacto { background: var(--ink); color: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  #contacto h2 { color: var(--cream); }
+  #contacto .section-sub { color: rgba(245,240,232,.55); }
+  .contact-info { margin-top: 3rem; }
+  .contact-item { display: flex; gap: 1.2rem; margin-bottom: 2rem; align-items: flex-start; }
+  .ci-icon { font-size: 1.4rem; min-width: 2rem; margin-top: .1rem; }
+  .ci-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(245,240,232,.4); margin-bottom: .2rem; }
+  .ci-val { font-size: .95rem; color: var(--cream); }
+  .ci-val a { color: var(--gold); text-decoration: none; }
+  .ci-val a:hover { text-decoration: underline; }
+  .whatsapp-btn { display: inline-flex; align-items: center; gap: .7rem; background: #25D366; color: white; padding: 1rem 2rem; border-radius: 2px; text-decoration: none; font-weight: 500; font-size: .9rem; margin-top: 1rem; transition: .2s; }
+  .whatsapp-btn:hover { background: #1aad55; transform: translateY(-2px); }
+  .contact-form .form-group input, .contact-form .form-group textarea, .contact-form .form-group select { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); color: var(--cream); }
+  .contact-form .form-group label { color: rgba(245,240,232,.5); }
+  .contact-form .form-group input::placeholder { color: rgba(245,240,232,.3); }
+  .contact-form .form-group input:focus, .contact-form .form-group textarea:focus { border-color: var(--gold); }
+
+  footer { background: #080705; color: rgba(245,240,232,.5); padding: 2.5rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; color: var(--cream); }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: .8rem; }
+  .footer-legal { font-size: .78rem; }
+  .footer-legal a { color: rgba(245,240,232,.4); text-decoration: none; margin-left: 1.5rem; }
+  .footer-legal a:hover { color: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { animation: fadeUp .8s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: .1s; }
+  .hero-left > *:nth-child(2) { animation-delay: .2s; }
+  .hero-left > *:nth-child(3) { animation-delay: .35s; }
+  .hero-left > *:nth-child(4) { animation-delay: .45s; }
+  .hero-left > *:nth-child(5) { animation-delay: .55s; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    #inicio { grid-template-columns: 1fr; }
+    .hero-right { height: 50vh; }
+    section { padding: 4rem 2rem; }
+    .props-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    #vende { grid-template-columns: 1fr; gap: 2rem; }
+    .zones-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .calc-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .blog-grid { grid-template-columns: 1fr; }
+    #contacto { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; text-align: center; }
+    .proof-bar { padding: 1rem 2rem; gap: 1.5rem; }
+    .search-section { padding: 2rem; }
+    .hero-left { padding: 3rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Case<span>lin</span></div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#vende">Vende</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<section id="inicio">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Desde 2015 · Colonia del Valle · CDMX</div>
+    <h1>Tu tranquilidad<br><em>inmobiliaria</em><br>empieza aquí</h1>
+    <p class="hero-sub">Somos la agencia respaldada por especialistas legales, contables y administrativos que hacen de cada transacción una experiencia segura y sin sorpresas.</p>
+    <div class="hero-actions">
+      <a href="#propiedades" class="btn-primary">Ver propiedades</a>
+      <a href="#vende" class="btn-outline">Vende con nosotros</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">4.8★</div><div class="stat-label">Google Reviews</div></div>
+      <div class="stat-item"><div class="stat-num">+200</div><div class="stat-label">Propiedades</div></div>
+      <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Años en el mercado</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hi-main">
+        <div class="prop-card-float">
+          <div class="pcf-tag">Destacado · Benito Juárez</div>
+          <div class="pcf-title">Departamento en Del Valle Sur</div>
+          <div class="pcf-price">$3,200,000 MXN</div>
+        </div>
+      </div>
+      <div class="hi-top"><div class="hi-icon">🏙️</div><div class="hi-label">Coyoacán</div></div>
+      <div class="hi-bottom"><div class="hi-icon" style="color:rgba(200,169,110,.5)">📍</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="proof-bar">
+  <div class="proof-item"><span class="proof-stars">★★★★★</span><span>4.8 en Google Maps</span></div>
+  <div class="proof-sep"></div>
+  <div class="proof-item">🏠 <span>Anunciado en Inmuebles24</span></div>
+  <div class="proof-sep"></div>
+  <div class="proof-item">📋 <span>Respaldo legal y fiscal incluido</span></div>
+  <div class="proof-sep"></div>
+  <div class="proof-item">📍 <span>Gabriel Mancera 1543, Benito Juárez</span></div>
+</div>
+
+<div class="search-section">
+  <div class="search-label">Busca tu propiedad ideal</div>
+  <div class="search-bar">
+    <select><option>Venta</option><option>Renta</option><option>Proyectos Nuevos</option></select>
+    <select><option>Tipo de inmueble</option><option>Departamento</option><option>Casa</option><option>Local Comercial</option><option>Terreno</option></select>
+    <input type="text" placeholder="Colonia, calle o zona (ej. Del Valle Sur, Coyoacán…)">
+    <select><option>Precio máximo</option><option>$1,000,000</option><option>$2,000,000</option><option>$3,000,000</option><option>$5,000,000+</option></select>
+    <button class="search-btn">Buscar</button>
+  </div>
+</div>
+
+<section id="propiedades">
+  <div class="section-header">
+    <div class="section-eyebrow">Nuestro inventario</div>
+    <h2>Propiedades <em>destacadas</em></h2>
+    <p class="section-sub">Selección curada en las mejores zonas de Benito Juárez, Álvaro Obregón y Coyoacán.</p>
+  </div>
+  <div class="props-tabs">
+    <button class="tab active">Todas</button>
+    <button class="tab">En Venta</button>
+    <button class="tab">En Renta</button>
+    <button class="tab">Nuevos Proyectos</button>
+  </div>
+  <div class="props-grid">
+    <div class="prop-card"><div class="prop-img"><div class="prop-big-num">01</div><div class="prop-badge">Venta</div></div><div class="prop-info"><div class="prop-zone">Del Valle Sur · Benito Juárez</div><div class="prop-title">Departamento Residencial</div><div class="prop-features"><span>3 Recámaras</span><span>2 Baños</span><span>120 m²</span></div><div class="prop-price">$3,200,000 MXN <span>/ precio total</span></div></div></div>
+    <div class="prop-card"><div class="prop-img gold"><div class="prop-big-num">02</div><div class="prop-badge">Venta</div></div><div class="prop-info"><div class="prop-zone">Xoco · Benito Juárez</div><div class="prop-title">Casa en Condominio</div><div class="prop-features"><span>4 Recámaras</span><span>3 Baños</span><span>210 m²</span></div><div class="prop-price">$4,500,000 MXN <span>/ precio total</span></div></div></div>
+    <div class="prop-card"><div class="prop-img dark"><div class="prop-big-num">03</div><div class="prop-badge rent">Renta</div></div><div class="prop-info"><div class="prop-zone">Axotla · Álvaro Obregón</div><div class="prop-title">Departamento Moderno</div><div class="prop-features"><span>2 Recámaras</span><span>1 Baño</span><span>75 m²</span></div><div class="prop-price">$14,500 MXN <span>/ mes</span></div></div></div>
+    <div class="prop-card"><div class="prop-img green"><div class="prop-big-num">04</div><div class="prop-badge">Venta</div></div><div class="prop-info"><div class="prop-zone">Coyoacán</div><div class="prop-title">Departamento Estudio Plus</div><div class="prop-features"><span>1 Recámara</span><span>1 Baño</span><span>55 m²</span></div><div class="prop-price">$2,600,000 MXN <span>/ precio total</span></div></div></div>
+    <div class="prop-card"><div class="prop-img warm"><div class="prop-big-num">05</div><div class="prop-badge rent">Renta</div></div><div class="prop-info"><div class="prop-zone">San Pedro de los Pinos</div><div class="prop-title">Estudio para Estudiantes</div><div class="prop-features"><span>1 Recámara</span><span>1 Baño</span><span>40 m²</span></div><div class="prop-price">$6,000 MXN <span>/ mes</span></div></div></div>
+    <div class="prop-card"><div class="prop-img slate"><div class="prop-big-num">06</div><div class="prop-badge">Venta</div></div><div class="prop-info"><div class="prop-zone">Carola · Benito Juárez</div><div class="prop-title">Local Comercial PB</div><div class="prop-features"><span>2 Niveles</span><span>180 m²</span><span>Estacionamiento</span></div><div class="prop-price">$3,800,000 MXN <span>/ precio total</span></div></div></div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="section-header">
+    <div class="section-eyebrow" style="color:var(--gold)">Nuestra oferta integral</div>
+    <h2>Servicios que <em>protegen</em><br>tu inversión</h2>
+    <p class="section-sub">Cobertura completa en todas las etapas del ciclo inmobiliario, con respaldo jurídico, fiscal y administrativo.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🏠</div><div class="service-title">Compra-Venta y Renta</div><div class="service-desc">Inmuebles habitacionales, comerciales, turísticos y terrenos. Te acompañamos desde la primera visita hasta la firma notarial.</div></div>
+    <div class="service-card"><div class="service-icon">📋</div><div class="service-title">Administración de Inmuebles</div><div class="service-desc">Gestión completa para que solo recibas tu pago. Cobro de rentas, mantenimiento y atención a inquilinos, todo incluido.</div></div>
+    <div class="service-card"><div class="service-icon">⚖️</div><div class="service-title">Asesoría Jurídica y Fiscal</div><div class="service-desc">Revisión de escrituras, contratos y perfiles de inquilinos. Evitamos malas negociaciones y protegemos tu patrimonio de fraudes.</div></div>
+    <div class="service-card"><div class="service-icon">📊</div><div class="service-title">Opinión de Valor</div><div class="service-desc">Análisis de mercado riguroso para establecer precios competitivos y reales. Maximiza tu rentabilidad sin perder demanda.</div></div>
+    <div class="service-card"><div class="service-icon">📣</div><div class="service-title">Promoción Especializada</div><div class="service-desc">Difusión en Inmuebles24, Vivanuncios, revistas especializadas y redes sociales con estrategia de alto impacto.</div></div>
+    <div class="service-card"><div class="service-icon">🔍</div><div class="service-title">Filtro de Inquilinos</div><div class="service-desc">Investigación exhaustiva del perfil crediticio, laboral y de referencias. Reducimos al mínimo el riesgo de impago.</div></div>
+  </div>
+</section>
+
+<section id="vende">
+  <div>
+    <div class="section-eyebrow" style="color:var(--gold-light)">Para propietarios</div>
+    <h2>Administramos tu<br>patrimonio como<br><em>si fuera nuestro</em></h2>
+    <p class="section-sub">Cobro de rentas puntual, filtro riguroso de inquilinos y tranquilidad total para ti.</p>
+    <div class="vende-steps">
+      <div class="vende-step"><div class="vende-num">01</div><div><div class="vende-step-title">Valuación gratuita</div><div class="vende-step-desc">Analizamos el mercado y te decimos exactamente cuánto vale tu propiedad hoy.</div></div></div>
+      <div class="vende-step"><div class="vende-num">02</div><div><div class="vende-step-title">Estrategia de promoción</div><div class="vende-step-desc">La publicamos en todos los portales con fotos profesionales y descripción optimizada para SEO.</div></div></div>
+      <div class="vende-step"><div class="vende-num">03</div><div><div class="vende-step-title">Revisión legal de contratos</div><div class="vende-step-desc">Nuestros abogados revisan cada cláusula antes de que firmes cualquier documento.</div></div></div>
+      <div class="vende-step"><div class="vende-num">04</div><div><div class="vende-step-title">Cierre y postventa</div><div class="vende-step-desc">Te acompañamos hasta la escrituración y más allá, con soporte fiscal y administrativo.</div></div></div>
+    </div>
+  </div>
+  <div class="vende-form-card">
+    <div class="form-title">Cotiza tu propiedad</div>
+    <div class="form-sub">Déjanos tus datos y un asesor te contactará en menos de 24 horas con una valuación sin costo.</div>
+    <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Ej. María García López"></div>
+    <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+52 55 0000 0000"></div>
+    <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div>
+    <div class="form-group"><label>Tipo de inmueble</label><select><option>Departamento</option><option>Casa</option><option>Local Comercial</option><option>Terreno</option><option>Otro</option></select></div>
+    <div class="form-group"><label>Colonia / Zona</label><input type="text" placeholder="Ej. Del Valle Sur, Coyoacán…"></div>
+    <button class="btn-primary" style="width:100%;margin-top:.5rem">Solicitar valuación gratuita</button>
+  </div>
+</section>
+
+<section id="zonas">
+  <div class="section-header">
+    <div class="section-eyebrow">Nuestras zonas de influencia</div>
+    <h2>El mejor <em>centro-sur</em><br>de la CDMX</h2>
+    <p class="section-sub">Operamos en las colonias con mayor plusvalía y mejor conectividad de la ciudad.</p>
+  </div>
+  <div class="zones-grid">
+    <div class="zone-card"><div class="zone-icon">🏙️</div><div class="zone-name">Benito Juárez</div><div class="zone-desc">Xoco, San Pedro de los Pinos, Carola y Del Valle Sur. Una de las 5 colonias con mayor valorización en la CDMX.</div><div class="zone-tag">Alta plusvalía ↑</div></div>
+    <div class="zone-card"><div class="zone-icon">🌿</div><div class="zone-name">Coyoacán</div><div class="zone-desc">Barrio histórico con alta demanda de renta y mercado residencial sólido. Perfecto para inversión patrimonial.</div><div class="zone-tag">Alta demanda</div></div>
+    <div class="zone-card"><div class="zone-icon">🌳</div><div class="zone-name">Álvaro Obregón</div><div class="zone-desc">Axotla y Viveros. Zona residencial tranquila con excelente conectividad y opciones de calidad.</div><div class="zone-tag">Zona premium</div></div>
+    <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Gabriel Mancera</div><div class="zone-desc">Nuestra sede en el corazón del Valle Sur, rodeada de servicios: Costco, Hospital Xoco, Plaza Universidad.</div><div class="zone-tag">Nuestra sede</div></div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="section-header">
+    <div class="section-eyebrow">Nuestros asesores</div>
+    <h2>El equipo que <em>cuida</em><br>tu inversión</h2>
+    <p class="section-sub">Especialistas multidisciplinarios en derecho, finanzas y mercado inmobiliario.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card"><div class="team-avatar av-1">EG</div><div class="team-name">Emanuel González</div><div class="team-role">Asesor Inmobiliario Senior</div><div class="team-desc">Especialista en compra-venta de inmuebles residenciales y análisis de mercado en la zona Benito Juárez – Coyoacán.</div></div>
+    <div class="team-card"><div class="team-avatar av-2">JM</div><div class="team-name">Javier Mosso</div><div class="team-role">Asesor Comercial</div><div class="team-desc">Enfocado en inmuebles comerciales y proyectos de inversión. Amplia red de contactos en el sector privado de la CDMX.</div></div>
+    <div class="team-card"><div class="team-avatar av-3">MC</div><div class="team-name">Mildred Caselin</div><div class="team-role">Directora General</div><div class="team-desc">Fundadora de la agencia con más de 10 años en el mercado. Garantiza la filosofía de felicidad y tranquilidad en cada operación.</div></div>
+  </div>
+</section>
+
+<section id="calculadora">
+  <div class="calc-layout">
+    <div>
+      <div class="section-eyebrow">Herramienta financiera</div>
+      <h2>¿Cuánto pagarías<br>al <em>mes</em>?</h2>
+      <p class="section-sub">Usa nuestra calculadora hipotecaria para estimar tu mensualidad y tomar la mejor decisión de compra.</p>
+      <p style="margin-top:1.5rem;font-size:.88rem;color:var(--warm-gray);line-height:1.7">Las cifras son aproximadas. Para un análisis personalizado con opciones de crédito INFONAVIT, FOVISSSTE o bancario, contáctanos directamente.</p>
+      <a href="#contacto" class="btn-primary" style="margin-top:2rem;display:inline-block">Asesoría hipotecaria</a>
+    </div>
+    <div class="calc-card">
+      <div class="calc-title">Calculadora Hipotecaria</div>
+      <div class="calc-group"><label>Valor del inmueble</label><input type="range" id="precio" min="500000" max="10000000" step="100000" value="3000000" oninput="calcular()"><div class="calc-val" id="precioVal">$3,000,000 MXN</div></div>
+      <div class="calc-group"><label>Enganche (%)</label><input type="range" id="enganche" min="10" max="40" step="5" value="20" oninput="calcular()"><div class="calc-val" id="engancheVal">20%</div></div>
+      <div class="calc-group"><label>Plazo (años)</label><input type="range" id="plazo" min="5" max="20" step="5" value="15" oninput="calcular()"><div class="calc-val" id="plazoVal">15 años</div></div>
+      <div class="calc-result">
+        <div class="calc-result-label">Mensualidad estimada</div>
+        <div class="calc-result-num" id="mensualidad">$18,200 MXN</div>
+        <div class="calc-result-note">Tasa hipotecaria referencial del 9.5% anual</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="section-header">
+    <div class="section-eyebrow">Consejos inmobiliarios</div>
+    <h2>Guías para tu <em>patrimonio</em></h2>
+    <p class="section-sub">Artículos sobre plusvalía, mercado y tips para compradores y propietarios en la CDMX.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card"><div class="blog-img"><span>🏙️</span><div class="blog-date">Marzo 2025</div></div><div class="blog-body"><div class="blog-cat">Plusvalía · Benito Juárez</div><div class="blog-title">Por qué el corredor Gabriel Mancera es una de las 5 colonias con mayor valorización de la CDMX</div><div class="blog-excerpt">La cercanía con metro, hospitales y centros comerciales lo convierte en una apuesta segura para inversión a largo plazo.</div></div></div>
+    <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,#8a6a3a,#c8a96e)"><span>📝</span><div class="blog-date">Feb 2025</div></div><div class="blog-body"><div class="blog-cat">Legal</div><div class="blog-title">5 cláusulas que todo contrato de renta debe tener</div><div class="blog-excerpt">Evita conflictos con tu inquilino desde el primer día revisando estos puntos esenciales.</div></div></div>
+    <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,#1a2030,#2a3050)"><span>💰</span><div class="blog-date">Ene 2025</div></div><div class="blog-body"><div class="blog-cat">Inversión</div><div class="blog-title">Crédito hipotecario en 2025: qué banco te conviene más</div><div class="blog-excerpt">Comparamos las principales opciones bancarias y Sofomes para que elijas la más inteligente.</div></div></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div>
+    <div class="section-eyebrow" style="color:var(--gold)">Estamos para ti</div>
+    <h2>Hablemos de tu<br><em>próxima</em> propiedad</h2>
+    <p class="section-sub">Visítanos, llámanos o escríbenos. Respondemos en menos de 24 horas.</p>
+    <div class="contact-info">
+      <div class="contact-item"><div class="ci-icon">📍</div><div><div class="ci-label">Dirección</div><div class="ci-val">Gabriel Mancera #1543, Colonia del Valle Sur<br>Alcaldía Benito Juárez, CDMX, C.P. 03100</div></div></div>
+      <div class="contact-item"><div class="ci-icon">📞</div><div><div class="ci-label">Teléfonos</div><div class="ci-val"><a href="tel:+525255343102">+52 (55) 5534-3102</a></div></div></div>
+      <div class="contact-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Correo electrónico</div><div class="ci-val"><a href="mailto:info@estateagency.com.mx">info@estateagency.com.mx</a></div></div></div>
+      <div class="contact-item"><div class="ci-icon">🚇</div><div><div class="ci-label">Cómo llegar</div><div class="ci-val">Metro Viveros · Metro San Pedro de los Pinos<br>Costco Mixcoac · Plaza Universidad</div></div></div>
+    </div>
+    <a href="https://wa.me/525255343102" class="whatsapp-btn" target="_blank">💬 Escribir por WhatsApp</a>
+  </div>
+  <div class="contact-form">
+    <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre completo"></div>
+    <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="+52 55 0000 0000"></div>
+    <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div>
+    <div class="form-group"><label>¿En qué te podemos ayudar?</label><select style="background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);color:var(--cream);width:100%;padding:.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;border-radius:2px;"><option>Comprar una propiedad</option><option>Vender mi propiedad</option><option>Rentar una propiedad</option><option>Administrar mi inmueble</option><option>Asesoría jurídica / fiscal</option><option>Opinión de valor</option></select></div>
+    <div class="form-group"><label>Mensaje</label><textarea placeholder="Cuéntanos más sobre lo que buscas…" style="background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);color:var(--cream);width:100%;padding:.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;border-radius:2px;resize:vertical;min-height:100px;"></textarea></div>
+    <button class="btn-primary" style="width:100%">Enviar mensaje</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Case<span>lin</span></div>
+  <div class="footer-copy">© 2025 Estate Agency México S.A. de C.V. · Gabriel Mancera 1543, CDMX</div>
+  <div class="footer-legal">
+    <a href="#">Aviso de Privacidad</a>
+    <a href="#">Términos y Condiciones</a>
+    <a href="#">Skype: estateagency</a>
+  </div>
+</footer>
+
+<script>
+  function calcular() {
+    const precio = parseInt(document.getElementById('precio').value);
+    const enganchePct = parseInt(document.getElementById('enganche').value);
+    const plazo = parseInt(document.getElementById('plazo').value);
+    const tasa = 0.095;
+    const enganche = precio * enganchePct / 100;
+    const credito = precio - enganche;
+    const n = plazo * 12;
+    const r = tasa / 12;
+    const mensualidad = credito * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n) - 1);
+    document.getElementById('precioVal').textContent = '$' + precio.toLocaleString('es-MX') + ' MXN';
+    document.getElementById('engancheVal').textContent = enganchePct + '%  ($' + enganche.toLocaleString('es-MX') + ' MXN)';
+    document.getElementById('plazoVal').textContent = plazo + ' años';
+    document.getElementById('mensualidad').textContent = '$' + Math.round(mensualidad).toLocaleString('es-MX') + ' MXN';
+  }
+  calcular();
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) nav.style.padding = '.8rem 4rem';
+    else nav.style.padding = '1.2rem 4rem';
+  });
+</script>
+
+</body>
+</html>
